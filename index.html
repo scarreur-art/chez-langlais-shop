@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>CHEZ L’ANGLAIS</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +25,11 @@ body {
   font-family: 'Montserrat', Arial, sans-serif;
 }
 
+/* HEADER */
 header {
   position: relative;
   text-align: center;
-  padding: 48px 15px;
+  padding: 55px 12px;
   overflow: hidden;
   background: linear-gradient(120deg,#a90018,#080808,#063b9b);
   border-bottom: 3px solid #e00028;
@@ -36,12 +38,13 @@ header {
 header::before {
   content: "♛";
   position: absolute;
-  top: -30px;
   left: 50%;
-  transform: translateX(-50%);
-  font-size: 180px;
-  color: rgba(255,215,0,.13);
+  top: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 165px;
+  color: rgba(255,215,0,.18);
   z-index: 0;
+  pointer-events: none;
 }
 
 header h1 {
@@ -51,19 +54,23 @@ header h1 {
   font-family: 'Bowlby One SC', cursive;
   font-size: clamp(27px,6vw,43px);
   letter-spacing: 2px;
-  color: #ffd700;
-  -webkit-text-stroke: 1px #000;
-  text-shadow: 3px 4px 0 #760000, 0 0 15px #ffcc0060;
+  color: white;
+  -webkit-text-stroke: 1.5px #111;
+  text-shadow:
+    3px 3px 0 #d90027,
+    5px 5px 0 #000,
+    0 0 15px rgba(255,255,255,.25);
 }
 
 header p {
   position: relative;
   z-index: 1;
   color: #eee;
-  margin: 10px 0 0;
-  font-weight: 600;
+  margin: 12px 0 0;
+  font-weight: 800;
 }
 
+/* MAIN */
 main {
   padding: 20px;
   max-width: 950px;
@@ -75,6 +82,7 @@ h2 {
   font-weight: 900;
 }
 
+/* CATEGORIES */
 .categories {
   display: flex;
   gap: 9px;
@@ -97,6 +105,7 @@ h2 {
   border-color: #d90027;
 }
 
+/* PRODUCTS */
 .products {
   display: grid;
   grid-template-columns: repeat(2,1fr);
@@ -148,10 +157,7 @@ h2 {
   cursor: pointer;
 }
 
-button:active {
-  opacity: .8;
-}
-
+/* CART */
 .cart {
   margin-top: 28px;
   padding: 18px;
@@ -183,15 +189,15 @@ button:active {
   font-weight: 900;
 }
 
+.empty {
+  color: #aaa;
+  text-align: center;
+}
+
 .order-button {
   width: 100%;
   margin: 12px 0 0;
   padding: 15px;
-}
-
-.empty {
-  color: #aaa;
-  text-align: center;
 }
 
 footer {
@@ -226,11 +232,9 @@ footer {
 
 <section class="cart">
   <h2>🛒 Mon panier</h2>
-
   <div id="cartItems" class="empty">
     Ton panier est vide.
   </div>
-
   <p class="total" id="total">Total : 0,00 €</p>
 </section>
 
@@ -241,6 +245,10 @@ footer {
 </footer>
 
 <script>
+/*
+  Exemple de catalogue neutre.
+  Remplace ces exemples par des produits légaux.
+*/
 const products = [
   {
     id: 1,
@@ -307,25 +315,8 @@ function renderProducts() {
         <h3>${p.name}</h3>
         <p>${p.category}</p>
         <p class="price">${formatPrice(p.price)}</p>
-        <button onclick="addToCart(${p.id})">
-          Ajouter au panier
-        </button>
       </article>
     `).join("");
-}
-
-function addToCart(id) {
-  cart[id] = (cart[id] || 0) + 1;
-  renderCart();
-}
-
-function removeFromCart(id) {
-  if (!cart[id]) return;
-  cart[id]--;
-
-  if (cart[id] <= 0) delete cart[id];
-
-  renderCart();
 }
 
 function renderCart() {
@@ -341,10 +332,7 @@ function renderCart() {
       return `
         <div class="cart-line">
           <span>${p.name} × ${qty}</span>
-          <span>
-            ${formatPrice(p.price * qty)}
-            <button onclick="removeFromCart(${p.id})">−</button>
-          </span>
+          <span>${formatPrice(p.price * qty)}</span>
         </div>
       `;
     }).join("");
