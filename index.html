@@ -5,6 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEZ L’ANGLAIS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -16,50 +21,73 @@ body {
   margin: 0;
   background: #080808;
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: 'Montserrat', Arial, sans-serif;
 }
 
 header {
+  position: relative;
   text-align: center;
-  padding: 28px 15px;
+  padding: 48px 15px;
+  overflow: hidden;
   background: linear-gradient(120deg,#a90018,#080808,#063b9b);
-  border-bottom: 2px solid #e00028;
+  border-bottom: 3px solid #e00028;
+}
+
+header::before {
+  content: "♛";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 180px;
+  color: rgba(255,215,0,.13);
+  z-index: 0;
 }
 
 header h1 {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: 30px;
-  font-weight: 900;
+  font-family: 'Bowlby One SC', cursive;
+  font-size: clamp(27px,6vw,43px);
+  letter-spacing: 2px;
+  color: #ffd700;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 3px 4px 0 #760000, 0 0 15px #ffcc0060;
 }
 
 header p {
-  color: #ddd;
-  margin: 8px 0 0;
+  position: relative;
+  z-index: 1;
+  color: #eee;
+  margin: 10px 0 0;
+  font-weight: 600;
 }
 
 main {
-  padding: 18px;
-  max-width: 900px;
+  padding: 20px;
+  max-width: 950px;
   margin: auto;
 }
 
 h2 {
   color: #ff253f;
+  font-weight: 900;
 }
 
 .categories {
   display: flex;
-  gap: 8px;
+  gap: 9px;
   overflow-x: auto;
-  padding-bottom: 15px;
+  padding-bottom: 16px;
 }
 
 .categories button {
   background: #171717;
   color: white;
   border: 1px solid #444;
-  padding: 10px 15px;
-  border-radius: 20px;
+  padding: 11px 17px;
+  border-radius: 22px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -78,21 +106,21 @@ h2 {
 .product {
   background: #151515;
   border: 1px solid #292929;
-  border-radius: 13px;
+  border-radius: 14px;
   overflow: hidden;
   padding-bottom: 12px;
 }
 
 .product img {
   width: 100%;
-  height: 130px;
+  height: 145px;
   object-fit: cover;
   background: #222;
 }
 
 .product h3 {
-  margin: 10px 10px 5px;
-  font-size: 16px;
+  margin: 12px 10px 5px;
+  font-size: 15px;
 }
 
 .product p {
@@ -103,20 +131,20 @@ h2 {
 
 .price {
   color: #42a5ff !important;
-  font-weight: bold;
-  font-size: 17px !important;
+  font-size: 18px !important;
+  font-weight: 900;
 }
 
 .product button,
 .order-button {
-  background: #d90027;
+  background: linear-gradient(110deg,#d90027,#a90018);
   color: white;
   border: 0;
-  border-radius: 8px;
-  padding: 11px;
+  border-radius: 9px;
+  padding: 12px;
   margin: 8px 10px 0;
   width: calc(100% - 20px);
-  font-weight: bold;
+  font-weight: 900;
   cursor: pointer;
 }
 
@@ -125,11 +153,11 @@ button:active {
 }
 
 .cart {
-  margin-top: 25px;
-  padding: 17px;
+  margin-top: 28px;
+  padding: 18px;
   background: #151515;
   border: 1px solid #333;
-  border-radius: 13px;
+  border-radius: 14px;
 }
 
 .cart-line {
@@ -137,28 +165,28 @@ button:active {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin: 12px 0;
+  margin: 13px 0;
 }
 
 .cart-line button {
   background: #333;
   color: white;
   border: none;
-  border-radius: 5px;
-  padding: 5px 10px;
+  border-radius: 6px;
+  padding: 6px 11px;
   cursor: pointer;
 }
 
 .total {
-  font-size: 20px;
+  font-size: 21px;
   color: #42a5ff;
-  font-weight: bold;
+  font-weight: 900;
 }
 
 .order-button {
   width: 100%;
   margin: 12px 0 0;
-  padding: 14px;
+  padding: 15px;
 }
 
 .empty {
@@ -184,35 +212,27 @@ footer {
 <body>
 
 <header>
-  <h1>👑 CHEZ L’ANGLAIS</h1>
-  <p>Bienvenue dans notre catalogue</p>
+  <h1>CHEZ L’ANGLAIS</h1>
+  <p>👑 Bienvenue dans notre catalogue 👑</p>
 </header>
 
 <main>
 
-  <h2>🛍️ Nos produits</h2>
+<h2>🛍️ Nos produits</h2>
 
-  <div class="categories" id="categories"></div>
+<div class="categories" id="categories"></div>
 
-  <div class="products" id="products"></div>
+<div class="products" id="products"></div>
 
-  <section class="cart">
+<section class="cart">
+  <h2>🛒 Mon panier</h2>
 
-    <h2>🛒 Mon panier</h2>
+  <div id="cartItems" class="empty">
+    Ton panier est vide.
+  </div>
 
-    <div id="cartItems" class="empty">
-      Ton panier est vide.
-    </div>
-
-    <p class="total" id="total">
-      Total : 0,00 €
-    </p>
-
-    <button class="order-button" onclick="order()">
-      PASSER COMMANDE
-    </button>
-
-  </section>
+  <p class="total" id="total">Total : 0,00 €</p>
+</section>
 
 </main>
 
@@ -221,38 +241,27 @@ footer {
 </footer>
 
 <script>
-
-const BOT_USERNAME = "Langlais25_bot";
-
-/* PRODUITS À PERSONNALISER */
 const products = [
   {
     id: 1,
-    name: " 🍫Jaune Mousseux🍫 ",
-    category: "Shit ",
-    price: 2g / 10€,
-    image: "https://ibb.co/fVCzD7mr"
+    name: "Produit A",
+    category: "Catégorie 1",
+    price: 10,
+    image: "https://placehold.co/400x300/151515/ffffff?text=Produit+A"
   },
   {
     id: 2,
-    name: "Filtre",
-    category: "Shit",
+    name: "Produit B",
+    category: "Catégorie 1",
     price: 15,
     image: "https://placehold.co/400x300/151515/ffffff?text=Produit+B"
   },
   {
     id: 3,
-    name: "Extasy",
-    category: "Synthèse",
-    price: 1 / 10€,
-    image: "https://ibb.co/sdy1FFvV"
-  },
-  {
-    id: 4,
-    name: "🧊Fresh Frozen🧊",
-    category: "Shit +",
-    price: 1g / 10€
-    image: "https://ibb.co/zh2HPNm2"
+    name: "Produit C",
+    category: "Catégorie 2",
+    price: 20,
+    image: "https://placehold.co/400x300/151515/ffffff?text=Produit+C"
   }
 ];
 
@@ -264,7 +273,6 @@ function formatPrice(price) {
 }
 
 function renderCategories() {
-
   const categories = [
     "Tous",
     ...new Set(products.map(p => p.category))
@@ -287,7 +295,6 @@ function selectCategory(category) {
 }
 
 function renderProducts() {
-
   const visible = products.filter(p =>
     selectedCategory === "Tous" ||
     p.category === selectedCategory
@@ -314,99 +321,42 @@ function addToCart(id) {
 
 function removeFromCart(id) {
   if (!cart[id]) return;
-
   cart[id]--;
 
-  if (cart[id] <= 0) {
-    delete cart[id];
-  }
+  if (cart[id] <= 0) delete cart[id];
 
   renderCart();
 }
 
 function renderCart() {
-
   const entries = Object.entries(cart);
   const area = document.getElementById("cartItems");
 
   if (!entries.length) {
-
-    area.innerHTML =
-      '<p class="empty">Ton panier est vide.</p>';
-
+    area.innerHTML = '<p class="empty">Ton panier est vide.</p>';
   } else {
-
     area.innerHTML = entries.map(([id, qty]) => {
-
-      const p = products.find(
-        x => x.id === Number(id)
-      );
+      const p = products.find(x => x.id === Number(id));
 
       return `
         <div class="cart-line">
           <span>${p.name} × ${qty}</span>
-
           <span>
             ${formatPrice(p.price * qty)}
             <button onclick="removeFromCart(${p.id})">−</button>
           </span>
         </div>
       `;
-
     }).join("");
   }
 
   const total = entries.reduce((sum, [id, qty]) => {
-    const p = products.find(
-      x => x.id === Number(id)
-    );
-
+    const p = products.find(x => x.id === Number(id));
     return sum + p.price * qty;
   }, 0);
 
   document.getElementById("total").textContent =
     "Total : " + formatPrice(total);
-}
-
-function order() {
-
-  const entries = Object.entries(cart);
-
-  if (!entries.length) {
-    alert("Ton panier est vide !");
-    return;
-  }
-
-  const lines = entries.map(([id, qty]) => {
-
-    const p = products.find(
-      x => x.id === Number(id)
-    );
-
-    return `${p.name} x ${qty} = ${formatPrice(p.price * qty)}`;
-
-  });
-
-  const total = entries.reduce((sum, [id, qty]) => {
-    const p = products.find(
-      x => x.id === Number(id)
-    );
-
-    return sum + p.price * qty;
-  }, 0);
-
-  const message =
-    "Bonjour, je souhaite passer cette commande :\n\n" +
-    lines.join("\n") +
-    "\n\nTotal : " + formatPrice(total);
-
-  const url =
-    "https://t.me/" +
-    BOT_USERNAME +
-    "?text=" +
-    encodeURIComponent(message);
-
-  window.open(url, "_blank");
 }
 
 renderCategories();
@@ -417,7 +367,6 @@ if (window.Telegram && window.Telegram.WebApp) {
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
 }
-
 </script>
 
 </body>
