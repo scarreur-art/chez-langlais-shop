@@ -131,7 +131,7 @@ function renderProducts(){
     <article class="product">
       <img src="${p.image}" alt="${p.name}">
       <h3>${p.name}</h3>
-      <p class="price">${money(p.pricePerKg)} / kg</p>
+      <p class="price">${money(p.pricePerGram)} / g</p>
 
       <label for="weight-${p.id}">
         Poids en grammes (1 à 1000)
@@ -164,7 +164,7 @@ function addToCart(id){
     return;
   }
 
-  const price = p.pricePerGram * weight;;
+  const price = p.pricePerGram * weight;
 
   cart.push({
     id:p.id,
