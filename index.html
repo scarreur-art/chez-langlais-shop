@@ -102,19 +102,19 @@ const products=[
   {
     id:1,
     name:"Jaune Mousseux",
-    pricePerKg:5 ,
+    pricePerGram: 5,
     image:"https://i.ibb.co/7JpNrbSp/image2.jpg"
   },
   {
     id:2,
     name:"Fresh Frozen",
-    pricePerKg:10,
+    pricePerGram: 10,
     image:"https://i.ibb.co/sdy1FFvV/image1.jpg"
   },
   {
     id:3,
     name:"Exstasy",
-    pricePerKg:5,
+    pricePerGram: 5,
     image:"https://i.ibb.co/fVCzD7mr/image0.jpg"
   }
 ];
@@ -164,7 +164,7 @@ function addToCart(id){
     return;
   }
 
-  const price=p.pricePerKg*weight/1000;
+  const price = p.pricePerGram * weight;;
 
   cart.push({
     id:p.id,
